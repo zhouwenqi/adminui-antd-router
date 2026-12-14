@@ -1,0 +1,75 @@
+{
+  "name": "@adminui-dev/antd-router",
+  "version": "0.1.22",
+  "description": "A component designed to work with `antd-layout` for configuring routing and permissions; it also supports automatic menu generation and provides middleware and authentication utilities.",
+  "keywords": [
+    "router",
+    "react-router",
+    "router-provider",
+    "antd-router",
+    "access",
+    "permisstion",
+    "menu-permission",
+    "menu-access",
+    "react-permission",
+    "layout-permission"
+  ],
+  "type": "commonjs",
+  "author": {
+    "name": "zhouwenqi",
+    "email": "zhouwenqi@me.com",
+    "url": "https://adminui.dev"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhouwenqi/adminui-antd-router.git"
+  },
+  "homepage": "https://adminui.dev",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "dependencies": {
+    "@adminui-dev/layout": "1.4.3",
+    "nprogress": "^0.2.0"
+  },
+  "peerDependencies": {    
+    "react": ">=19.2.0",
+    "react-router": ">=7.11.0",
+    "nprogress": "^0.2.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^25.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^11.0.0",
+    "@types/commander": "^2.12.5",
+    "@types/nprogress": "^0.2.3",
+    "@types/react": "^19.2.0",
+    "rollup": "^4.0.0",
+    "rollup-plugin-postcss": "^4.0.2",
+    "rollup-plugin-dts": "^6.3.0",
+    "react-router": "^8.5.4",
+    "typescript": "^5.0.3",
+    "@adminui-dev/layout": "1.4.3"    
+  }
+}
