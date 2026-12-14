@@ -4,7 +4,7 @@ This is a route authorization component based on `react-router`. It is designed 
 
 ## Installation
 ```bash
-npm install @adminui-dev/antd-router
+npm install @adminui-dev/antd-router --save
 ```
 
 ```bash

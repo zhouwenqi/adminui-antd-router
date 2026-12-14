@@ -4,7 +4,7 @@
 
 ## 安装方式
 ```bash
-npm install @adminui-dev/antd-router
+npm install @adminui-dev/antd-router --save
 ```
 
 ```bash
