@@ -1,8 +1,5 @@
 import type { UserInfo } from "@adminui-dev/layout";
 
-export type PermissionUser = UserInfo & {
-  permissions?: readonly string[];
-};
 
 function getUserPermissions(user: UserInfo | null | undefined): readonly string[] {
   if (!user || typeof user !== "object") return [];
@@ -17,7 +14,7 @@ function getUserPermissions(user: UserInfo | null | undefined): readonly string[
 }
 
 /** Whether the specified permissions are held */
-export function hasPermission<User extends UserInfo = PermissionUser>(
+export function hasPermission<User extends UserInfo>(
   user: User | null | undefined,
   permission: string,
 ): boolean {
@@ -26,7 +23,7 @@ export function hasPermission<User extends UserInfo = PermissionUser>(
 }
 
 /** Whether any permission is held */
-export function hasAnyPermission<User extends UserInfo = PermissionUser>(
+export function hasAnyPermission<User extends UserInfo>(
   user: User | null | undefined,
   permissions: readonly string[],
 ): boolean {
@@ -37,7 +34,7 @@ export function hasAnyPermission<User extends UserInfo = PermissionUser>(
 }
 
 /** Whether full permissions are held */
-export function hasAllPermissions<User extends UserInfo = PermissionUser>(
+export function hasAllPermissions<User extends UserInfo>(
   user: User | null | undefined,
   permissions: readonly string[],
 ): boolean {

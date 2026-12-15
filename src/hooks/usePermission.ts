@@ -6,17 +6,16 @@ import {
   hasAnyPermission as checkAnyPermission,
   hasPermission as checkPermission,
 } from "../auth/permissions";
-import type { PermissionUser } from "../auth/permissions";
 import { AntdRouterContext } from "./useAntdRouter";
 
-export interface PermissionMethods<User extends UserInfo = PermissionUser> {
+export interface PermissionMethods<User extends UserInfo> {
   user: User | null;
   hasPermission: (permission: string) => boolean;
   hasAnyPermission: (permissions: readonly string[]) => boolean;
   hasAllPermissions: (permissions: readonly string[]) => boolean;
 }
 
-export function usePermission<User extends UserInfo = PermissionUser>(): PermissionMethods<User> {
+export function usePermission<User extends UserInfo>(): PermissionMethods<User> {
   const routerContext = useContext(AntdRouterContext);
 
   if (!routerContext) {

@@ -31,7 +31,5 @@ export type {
 } from "./types.js";
 
 export { hasPermission, hasAnyPermission, hasAllPermissions } from "./auth/permissions.js";
-export type { PermissionUser } from "./auth/permissions.js";
-
 export { usePermission } from "./hooks/usePermission.js";
 export type { PermissionMethods } from "./hooks/usePermission.js";

@@ -31,7 +31,7 @@ module.exports = [
   {
     input: 'src/index.ts',
     output: [{ file: 'dist/index.d.ts', format: 'es' }],
-    external: [/\.css$/],
+    external: [/\.css$/,/^react-router(\/.*)?$/],
     plugins: [dts()],
   },
 ];

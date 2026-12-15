@@ -1,6 +1,6 @@
 {
   "name": "@adminui-dev/antd-router",
-  "version": "0.1.23",
+  "version": "0.2.0",
   "description": "A component designed to work with `antd-layout` for configuring routing and permissions; it also supports automatic menu generation and provides middleware and authentication utilities.",
   "keywords": [
     "router",
