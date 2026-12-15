@@ -1,6 +1,6 @@
 {
   "name": "@adminui-dev/antd-router",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "description": "A component designed to work with `antd-layout` for configuring routing and permissions; it also supports automatic menu generation and provides middleware and authentication utilities.",
   "keywords": [
     "router",
@@ -30,23 +30,28 @@
   },
   "homepage": "https://adminui.dev",
   "license": "MIT",
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "module": "./dist/index.esm.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
     }
   },
+  "main": "./dist/index.cjs.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+    "build": "rollup -c",
+    "dev": "rollup -c -w",
+    "lint": "eslint \"src/**/*.{ts,tsx}\"",
+    "lint:fix": "eslint \"src/**/*.{ts,tsx}\" --fix",
+    "ai:check": "tsc -p ai/examples/tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@adminui-dev/layout": "1.4.3",
@@ -65,11 +70,12 @@
     "@types/commander": "^2.12.5",
     "@types/nprogress": "^0.2.3",
     "@types/react": "^19.2.0",
+    "postcss": "^8.5.6",
+    "postcss-modules": "^6.0.1",
     "rollup": "^4.0.0",
     "rollup-plugin-postcss": "^4.0.2",
     "rollup-plugin-dts": "^6.3.0",
     "react-router": "^8.5.4",
-    "typescript": "^5.0.3",
-    "@adminui-dev/layout": "1.4.3"    
+    "typescript": "^5.0.3" 
   }
 }

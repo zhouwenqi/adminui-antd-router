@@ -1,4 +1,4 @@
-import type { UserInfo } from "@adminui-dev/layout";
+import type { UserInfo } from "@adminui-dev/antd-layout";
 import { createAuthStore } from "@adminui-dev/antd-router";
 
 export interface AppUser extends UserInfo {

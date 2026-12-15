@@ -1,4 +1,4 @@
-import type { AdminRouteObject } from "@adminui-dev/antd-router";
+import type { AntdRouteObject } from "@adminui-dev/antd-router";
 import { createAntdBrowserRouter } from "@adminui-dev/antd-router";
 import { authStore, getAccessToken, type AppUser } from "./auth.js";
 import { BlockOutlined,CarryOutOutlined } from "@ant-design/icons"
@@ -10,7 +10,7 @@ import { ProductList } from "./pages/ProductList.js";
 import { CompanyLayout } from "./layouts/CompanyLayout.js";
 import { Employees } from "./pages/Employees.js";
 
-export const routes: AdminRouteObject[] = [
+export const routes: AntdRouteObject[] = [
   {
     path: "/login",
     Component: Login,
