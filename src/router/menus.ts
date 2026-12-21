@@ -1,5 +1,6 @@
 import type { MenuData, UserInfo } from "@adminui-dev/layout";
 import type { MenuRouteObject, MenuMap, PermissionChecker } from "../types";
+import { matchPath } from "react-router";
 import { capitalize, getRelativeRoutePath, normalizePath, resolveRoutePath, toMenuName } from "./path";
 
 const RESERVED_HANDLE_KEYS = new Set(["antdLayout", "permissions", "children"]);
@@ -104,6 +105,7 @@ export function getMenus(routes: readonly MenuRouteObject[]): MenuMap {
   return result;
 }
 
+
 /**
  * Build one permission-filtered menu by its full menu-root path.
  * Pass `null` to hide protected menu entries when no user is authenticated.
@@ -116,34 +118,59 @@ export function getAuthorizedMenus<User extends UserInfo = UserInfo>(
   checker?: PermissionChecker<User>,
 ): MenuData | undefined {
   const target = normalizePath(menuRootPath);
-  const find = (nodes: readonly MenuRouteObject[], parentPath: string): MenuRouteObject | undefined => {
+  const find = (
+    nodes: readonly MenuRouteObject[],
+    parentPath: string,
+  ): MenuRouteObject | undefined => {
     for (const route of nodes) {
       const fullPath = resolveRoutePath(parentPath, route.path);
-      if (isMenuRoot(route) && fullPath === target) return route;
+
+      if (
+        isMenuRoot(route) &&
+        matchPath({ path: fullPath, end: true }, target)
+      ) {
+        return route;
+      }
+
       const nested = find(route.children ?? [], fullPath);
       if (nested) return nested;
     }
     return undefined;
   };
+
   const root = find(routes, "/");
   if (!root) return undefined;
   const node = buildMenuNode(root, getParentPath(routes, target), true, user, checker);
   return node && !Array.isArray(node) ? node : undefined;
 }
 
-function getParentPath(routes: readonly MenuRouteObject[], target: string): string {
+function getParentPath(
+  routes: readonly MenuRouteObject[],
+  target: string,
+): string {
   let parentPath = "/";
-  const visit = (nodes: readonly MenuRouteObject[], parent: string): boolean => {
+
+  const visit = (
+    nodes: readonly MenuRouteObject[],
+    parent: string,
+  ): boolean => {
     for (const route of nodes) {
       const full = resolveRoutePath(parent, route.path);
-      if (isMenuRoot(route) && full === target) {
+
+      if (
+        isMenuRoot(route) &&
+        matchPath({ path: full, end: true }, target)
+      ) {
         parentPath = parent;
         return true;
       }
+
       if (visit(route.children ?? [], full)) return true;
     }
+
     return false;
   };
+
   visit(routes, "/");
   return parentPath;
 }
