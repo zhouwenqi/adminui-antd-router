@@ -11,6 +11,7 @@ export interface AntdRouteHandle {
   permissions?: string[];
   /** Optional menu label. Defaults to the capitalized route name. */
   label?: string;
+  /** Menu data */
   [key: string]: unknown;
 }
 

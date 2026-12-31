@@ -76,7 +76,6 @@ function buildMenuNode<User extends UserInfo>(
 
   const handle = route.handle && typeof route.handle === "object" ? route.handle as any : {}
   const menuItems = getMenuFields(handle)
-  
 
   return {
     ...menuItems,
