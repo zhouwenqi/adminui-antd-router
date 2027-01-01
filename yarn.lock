@@ -2,10 +2,10 @@
 # yarn lockfile v1
 
 
-"@adminui-dev/layout@1.4.5":
-  version "1.4.5"
-  resolved "https://registry.yarnpkg.com/@adminui-dev/layout/-/layout-1.4.5.tgz#fd0256483449e63d33581491e3ab99831512dddf"
-  integrity sha512-C4N+V4us7DTnJU/wABqNSsI5xgLbPfPhW/Q5Vfi6O4bxRzNyXjAPltJjHtI62w0lLNlTI7+D0y/iai3IxN/Hew==
+"@adminui-dev/layout@1.4.6":
+  version "1.4.6"
+  resolved "https://registry.yarnpkg.com/@adminui-dev/layout/-/layout-1.4.6.tgz#04b0fec0cb1157d1c8bf898f6fe6203e66eac7eb"
+  integrity sha512-laJJeZb9Or7kSjyf5MoCyjxJLTbJGXCXf94eMyvfD/5nx5Y/1KNgKXPIac1vd5iKTJTz/V5OnS4rzLxgVqsQwg==
   dependencies:
     tslib "^2.6.0"
 
